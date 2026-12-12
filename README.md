@@ -11,5 +11,7 @@ En este repositorio documento la instalación de CyberArk PAM Self-Hosted 15.2 s
 3. [Generación de las llaves del Vault](docs/03-llaves-vault.md)
 4. [Instalación del Digital Vault](docs/04-instalacion-vault.md)
 5. [PrivateArk Client y protección de las llaves](docs/05-privateark-client.md)
+6. [Preparación del servidor del PVWA](docs/06-preparacion-pvwa.md)
+7. [Prerrequisitos del PVWA](docs/07-prerrequisitos-pvwa.md)
 
 Los problemas que encontré en el camino están en [HALLAZGOS.md](HALLAZGOS.md).
