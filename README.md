@@ -13,5 +13,7 @@ En este repositorio documento la instalación de CyberArk PAM Self-Hosted 15.2 s
 5. [PrivateArk Client y protección de las llaves](docs/05-privateark-client.md)
 6. [Preparación del servidor del PVWA](docs/06-preparacion-pvwa.md)
 7. [Prerrequisitos del PVWA](docs/07-prerrequisitos-pvwa.md)
+8. [Instalación del PVWA](docs/08-instalacion-pvwa.md)
+9. [Instalación del CPM](docs/09-instalacion-cpm.md)
 
 Los problemas que encontré en el camino están en [HALLAZGOS.md](HALLAZGOS.md).
