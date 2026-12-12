@@ -10,5 +10,6 @@ En este repositorio documento la instalación de CyberArk PAM Self-Hosted 15.2 s
 2. [Registro DNS, archivo hosts y prerrequisitos](docs/02-prerrequisitos-vault.md)
 3. [Generación de las llaves del Vault](docs/03-llaves-vault.md)
 4. [Instalación del Digital Vault](docs/04-instalacion-vault.md)
+5. [PrivateArk Client y protección de las llaves](docs/05-privateark-client.md)
 
 Los problemas que encontré en el camino están en [HALLAZGOS.md](HALLAZGOS.md).
