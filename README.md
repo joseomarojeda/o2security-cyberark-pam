@@ -1,0 +1,12 @@
+# Laboratorio O2SECURITY.COM: instalación de CyberArk PAM 15.2 on-premise
+
+En este repositorio documento la instalación de CyberArk PAM Self-Hosted 15.2 sobre el dominio `O2SECURITY.COM` que monté antes ([o2security-ad-dns](https://github.com/joseomarojeda/o2security-ad-dns)). Cada paso tiene su explicación, los comandos que usé y capturas de cómo quedó.
+
+> Documento en construcción. Se completa conforme avanza el laboratorio.
+
+## Pasos
+
+1. [Preparación del servidor del Vault](docs/01-preparacion-vault.md)
+2. [Registro DNS, archivo hosts y prerrequisitos](docs/02-prerrequisitos-vault.md)
+
+Los problemas que encontré en el camino están en [HALLAZGOS.md](HALLAZGOS.md).
