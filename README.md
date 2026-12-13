@@ -17,5 +17,6 @@ En este repositorio documento la instalación de CyberArk PAM Self-Hosted 15.2 s
 9. [Instalación del CPM](docs/09-instalacion-cpm.md)
 10. [Preparación del servidor del PSM](docs/10-preparacion-psm.md)
 11. [Confianza en el certificado del PVWA](docs/11-certificado-pvwa.md)
+12. [Instalación del PSM](docs/12-instalacion-psm.md)
 
 Los problemas que encontré en el camino están en [HALLAZGOS.md](HALLAZGOS.md).
