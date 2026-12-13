@@ -20,3 +20,21 @@ Aquí voy anotando lo que no salió a la primera, qué lo causó y cómo lo reso
 | 14 | Paso 12 | El script de prerrequisitos del PSM terminó con "Prerequisites stage completed with the following script/s failure: InstallRDS" y el error "Validation failed for the RD Connection Broker parameter... The server has reboots pending". | Cuando el script pidió reiniciar se interrumpió con Ctrl+C en lugar de Enter y se volvió a ejecutar sin reiniciar. El script retomó InstallRDS, pero Windows seguía con el reinicio pendiente de la instalación del rol. | Reinicié el servidor, entré con `cyberark.admin` y volví a ejecutar el script completo. Los tres pasos (VerifyDotNet, InstallRDS y DisableNLA) terminaron bien: "Prerequisites stage completed successfully". |
 | 15 | Paso 12 | Al iniciar el instalador del PSM, mientras instalaba su propio Visual C++ 2015-2022 x64, salió "An error (-5006 : 0x80070003) has occurred while running the setup" (y `0x80070002` en otro intento). Cambiar la ruta del instalador y la carpeta temporal no lo resolvió. | En el paso 10 yo había instalado los Visual C++ más recientes (14.52). El instalador del PSM trae una versión anterior, no reconoce la nueva, intenta instalar la suya, el instalador de Microsoft se niega por haber una más reciente e InstallShield lo toma como falla. | Desinstalar los Visual C++ 14.52, reiniciar y dejar que el instalador del PSM ponga los que trae. Así pasó sin error y en `PSMInstall.log` quedó "Microsoft Visual C++ 2015-2022 Redistributable Packages are installed". Lección: en el servidor del PSM no hay que instalar los Visual C++ por adelantado. |
 | 16 | Paso 12 | El instalador del PSM se quedó más de 30 minutos en "Installing service..." sin avanzar. El último renglón de `PSMInstall.log` era la ejecución de `PSMEnvironmentVariables.ps1` y el `powershell.exe` que lo corría tenía la CPU prácticamente en cero. | El paquete se descargó de internet y los archivos traían la marca Zone.Identifier. Con la política RemoteSigned, PowerShell pidió confirmación para ejecutar el script en una ventana oculta y se quedó esperando una respuesta que nadie podía dar. El instalador lo llama con `-File` y sin `-ExecutionPolicy Bypass`. | Quitar la marca a todo el paquete con `Unblock-File`, correr a mano `PSMEnvironmentVariables.ps1` con `-ExecutionPolicy Bypass` y los mismos parámetros, revisar que el servicio tuviera `OPENSSL_CONF` y `OPENSSL_MODULES` en su valor `Environment` y terminar el proceso atorado con `Stop-Process`. El instalador continuó de inmediato. Lección: correr `Unblock-File` sobre el paquete antes de instalar. |
+
+## Capturas de algunos errores
+
+Hallazgo #10. `dotnet` no existía todavía y el instalador de .NET Framework 4.8 avisaba que ya estaba instalado:
+
+![dotnet no reconocido](img/07-dotnet-no-reconocido.png)
+
+![.NET Framework 4.8 ya instalado](img/07-ndp48-bloqueado.png)
+
+Hallazgo #11. El bloque de `sc.exe` pegado en varias líneas:
+
+![Error de sc.exe failure](img/09-error-sc-failure.png)
+
+![OpenService FAILED 1060](img/09-error-servicio-1060.png)
+
+Hallazgo #15. El error del instalador del PSM:
+
+![Error -5006](img/12-error-5006.png)
